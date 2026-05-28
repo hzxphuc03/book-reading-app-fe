@@ -10,6 +10,13 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  
+  /* Bảng màu Cyberpunk */
+  --color-cyber-dark: #050515;
+  --color-cyber-darker: #0a0b1e;
+  --color-neon-blue: #00f2fe;
+  --color-neon-purple: #4facfe;
+  --color-neon-pink: #ff007f;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,3 +31,28 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Ép toàn bộ button có hình bàn tay (vì đôi khi Tailwind reset) */
+@layer base {
+  button, 
+  [role="button"],
+  .cursor-pointer {
+    cursor: pointer !important;
+  }
+}
+
+/* Các class tiện ích Cyberpunk Glow */
+@utility btn-neon-blue {
+  @apply transition-all duration-300 cursor-pointer;
+  &:hover {
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.7);
+  }
+}
+
+@utility btn-neon-pink {
+  @apply transition-all duration-300 cursor-pointer;
+  &:hover {
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.7);
+  }
+}
+
